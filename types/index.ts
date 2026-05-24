@@ -48,3 +48,31 @@ export interface GenreInfo {
   description: string;
   articleCount: number;
 }
+
+// ── AI 記事生成 ────────────────────────────────────────────
+
+/** 記者ID。将来的に DB の writers テーブルと対応させる想定 */
+export type WriterId = "rei" | "kurobe" | "mina" | "jin" | "sora" | "yui";
+
+/** 記者の定義 */
+export interface Writer {
+  id: WriterId;
+  name: string;               // 表示名
+  genres: Genre[];            // 担当ジャンル
+  personality: string[];      // 文体・性格のキーワード
+  styleGuide: string;         // プロンプトに埋め込む文体指示（日本語）
+}
+
+/** AI 記事生成リクエスト */
+export interface GenerateRequest {
+  title: string;
+  genre: Genre;
+  writerId: WriterId;
+}
+
+/** AI 記事生成レスポンス */
+export interface GenerateResult {
+  excerpt: string;
+  body: string;               // Markdown
+  readingTime: number;        // 推定読了時間（分）
+}
